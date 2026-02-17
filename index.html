@@ -7,13 +7,13 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,900&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💓</text></svg>">
 
     <style>
         :root {
-            --bg-deep: #2c0404; /* Deep Royal Maroon */
+            --bg-deep: #2c0404;
             --bg-cream: #fff9e6;
             --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
             --text-maroon: #680000;
@@ -24,7 +24,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            cursor: none; /* Custom cursor only */
+            cursor: none;
         }
 
         body {
@@ -56,7 +56,6 @@
             100% { background-position: 100px 100px; }
         }
 
-        /* Golden Vignette Overlay */
         .vignette {
             position: fixed;
             top: 0;
@@ -70,18 +69,17 @@
             border-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10 H 90 V 90 H 10 L 10 10' fill='none' stroke='%23d4af37' stroke-width='2'/%3E%3C/svg%3E") 30 stretch;
         }
 
-        /* --- 2. Falling Flowers Canvas --- */
         #flowerCanvas {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: -1; /* Behind content, in front of BG */
+            z-index: -1;
             pointer-events: none;
         }
 
-        /* --- 3. Custom Cursor --- */
+        /* --- 2. Custom Cursor --- */
         .cursor-inner {
             position: fixed;
             width: 10px;
@@ -106,7 +104,7 @@
             mix-blend-mode: difference;
         }
 
-        /* --- 4. Content Layout --- */
+        /* --- 3. Content Layout --- */
         .container {
             max-width: 900px;
             margin: 0 auto;
@@ -116,25 +114,14 @@
             z-index: 10;
         }
 
-        /* Text Shimmer Effect */
-        .gold-text-shimmer {
-            background: var(--gold-gradient);
-            background-size: 200% auto;
-            color: #000; /* Fallback */
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shine 4s linear infinite;
-        }
-
         @keyframes shine {
             to { background-position: 200% center; }
         }
 
-        /* Typography */
         .top-mantra {
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.9rem;
+            font-size: 1.1rem; /* Bigger */
+            font-weight: 700; /* Bold */
             letter-spacing: 4px;
             text-transform: uppercase;
             color: #888;
@@ -142,7 +129,7 @@
         }
 
         .swastika {
-            font-size: 3.5rem;
+            font-size: 4rem; /* Bigger */
             color: var(--text-maroon);
             display: inline-block;
             filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
@@ -151,34 +138,86 @@
 
         .invite-cursive {
             font-family: 'Great Vibes', cursive;
-            font-size: 2.5rem;
+            font-size: 3rem; /* Bigger */
+            font-weight: 700; /* Bold */
             color: #b8860b;
-            margin: 40px 0;
+            margin: 30px 0;
             line-height: 1.2;
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
         }
 
-        .couple-names {
-            font-family: 'Cinzel Decorative', cursive;
-            font-size: 4.5rem;
-            line-height: 1.1;
-            margin: 20px 0;
-            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        /* --- DYNAMIC NAME SWAP SECTION --- */
+        .dynamic-name-container {
+            margin: 40px 0;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
         }
 
-        .ampersand {
-            font-family: 'Great Vibes', cursive;
-            font-size: 3rem;
-            color: var(--text-maroon);
-            display: block;
+        .name-row {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 5.5rem; /* MUCH Bigger */
+            font-weight: 900; /* EXTRA BOLD */
+            line-height: 1.2;
             margin: 10px 0;
+            text-shadow: 2px 2px 0px rgba(104, 0, 0, 0.2);
         }
 
-        /* Date Section */
+        .ampersand-row {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem; /* Bigger */
+            font-weight: bold;
+            color: var(--text-maroon);
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+
+        /* Letter Animation Class */
+        .char {
+            display: inline-block;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.6s ease;
+            opacity: 1;
+            
+            /* Gold Shimmer directly on the letters */
+            background: var(--gold-gradient);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: #d4af37; 
+            animation: shine 4s linear infinite;
+        }
+
+        .char.out {
+            transform: rotateX(90deg) translateY(-20px);
+            opacity: 0;
+        }
+
+        /* --- Venue Titles (Gold Shimmer) --- */
+        .venue-title-gold {
+            background: var(--gold-gradient);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: #d4af37;
+            animation: shine 4s linear infinite;
+            font-family: 'Cinzel Decorative', serif; 
+            font-size: 2.2rem; /* Bigger */
+            font-weight: 900; /* Bold */
+            margin-bottom: 10px;
+        }
+
+        /* --- Date Section --- */
         .date-section {
-            border-top: 2px solid var(--text-gold);
-            border-bottom: 2px solid var(--text-gold);
+            border-top: 3px solid var(--text-gold); /* Thicker border */
+            border-bottom: 3px solid var(--text-gold);
             padding: 40px 0;
-            margin: 60px 0;
+            margin: 50px 0;
             position: relative;
         }
         
@@ -190,10 +229,10 @@
             background: var(--bg-cream);
             padding: 0 10px;
             color: var(--text-gold);
-            font-size: 1.5rem;
+            font-size: 2rem;
         }
-        .date-section::before { top: -14px; }
-        .date-section::after { bottom: -14px; }
+        .date-section::before { top: -18px; }
+        .date-section::after { bottom: -18px; }
 
         .date-grid {
             display: flex;
@@ -203,23 +242,25 @@
         }
 
         .date-number {
-            font-size: 5rem;
-            font-weight: 700;
+            font-size: 6rem; /* Bigger */
+            font-weight: 900; /* Extra Bold */
             font-family: 'Cinzel Decorative', serif;
             color: var(--text-maroon);
             line-height: 1;
+            text-shadow: 2px 2px 0px rgba(218, 165, 32, 0.3);
         }
         
         .date-meta {
             text-align: left;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 1.2rem;
+            letter-spacing: 3px;
+            font-size: 1.5rem; /* Bigger */
+            font-weight: 700; /* Bold */
             line-height: 1.6;
             color: #555;
         }
 
-        /* Map Section */
+        /* --- Map & Bottom --- */
         .map-frame-wrapper {
             margin: 80px auto;
             width: 100%;
@@ -231,7 +272,6 @@
             height: 350px;
             width: 100%;
             background: #000;
-            /* Arch shape */
             border-radius: 200px 200px 10px 10px;
             overflow: hidden;
             border: 6px solid #d4af37;
@@ -247,7 +287,6 @@
             filter: sepia(0.2) contrast(1.1);
         }
 
-        /* Buttons */
         .btn-container {
             display: flex;
             justify-content: center;
@@ -258,17 +297,18 @@
         .royal-btn {
             padding: 15px 35px;
             background: transparent;
-            border: 2px solid var(--text-gold);
+            border: 3px solid var(--text-gold); /* Thicker border */
             color: var(--text-maroon);
             font-family: 'Cinzel Decorative', serif;
-            font-weight: 700;
+            font-weight: 900; /* Bold */
             text-decoration: none;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             position: relative;
             overflow: hidden;
             transition: all 0.4s ease;
             z-index: 1;
+            font-size: 1rem;
         }
 
         .royal-btn::before {
@@ -283,17 +323,13 @@
             transition: width 0.4s ease;
         }
 
-        .royal-btn:hover::before {
-            width: 100%;
-        }
-
+        .royal-btn:hover::before { width: 100%; }
         .royal-btn:hover {
             color: #d4af37;
             border-color: var(--text-maroon);
             box-shadow: 0 10px 20px rgba(104, 0, 0, 0.3);
         }
 
-        /* Image */
         .couple-img-wrapper {
             margin-top: 60px;
             position: relative;
@@ -303,22 +339,19 @@
 
         .couple-img {
             max-width: 90%;
-            /* Smooth fade at bottom */
             -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
             mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
             filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
             transition: transform 0.5s ease;
         }
         
-        .couple-img:hover {
-            transform: scale(1.02);
-        }
+        .couple-img:hover { transform: scale(1.02); }
 
-        /* --- 5. Apple-Style Scroll Animations --- */
+        /* --- Scroll Animations (Continuous) --- */
         .reveal {
             opacity: 0;
             transform: translateY(60px) scale(0.95);
-            transition: all 1.2s cubic-bezier(0.2, 1, 0.2, 1); /* Elegant easing */
+            transition: all 0.8s cubic-bezier(0.2, 1, 0.2, 1);
             filter: blur(5px);
         }
 
@@ -328,15 +361,15 @@
             filter: blur(0);
         }
 
-        /* Utility */
         @keyframes breathe {
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.1); }
         }
 
         @media (max-width: 768px) {
-            .couple-names { font-size: 3rem; }
-            .date-number { font-size: 3.5rem; }
+            .name-row { font-size: 3.5rem; } /* Mobile adjustments */
+            .date-number { font-size: 4rem; }
+            .venue-title-gold { font-size: 1.8rem; }
             .date-grid { gap: 15px; }
             .btn-container { flex-direction: column; align-items: center; }
             .golden-arch { height: 280px; }
@@ -363,16 +396,14 @@
             <p class="invite-cursive">We warmly invite you to witness the union of two souls</p>
         </div>
 
-        <div class="reveal">
-            <h1 class="couple-names gold-text-shimmer">
-                CHAITHRA
-                <span class="ampersand">&</span>
-                DEEKSHITH
-            </h1>
+        <div class="reveal dynamic-name-container">
+            <div id="nameTop" class="name-row">CHAITHRA</div>
+            <div class="ampersand-row">&</div>
+            <div id="nameBottom" class="name-row">DEEKSHITH</div>
         </div>
 
         <div class="reveal">
-            <p class="invite-cursive" style="font-size: 1.5rem; color: #555;">Which will be conducted on</p>
+            <p class="invite-cursive" style="font-size: 2rem; color: #555;">Which will be conducted on</p>
         </div>
 
         <div class="reveal date-section">
@@ -388,15 +419,15 @@
         </div>
 
         <div class="reveal">
-            <p style="font-style: italic; color: #888; margin-bottom: 10px;">Wedding Venue</p>
-            <h2 class="gold-text-shimmer" style="font-family: 'Cinzel Decorative'; font-size: 1.8rem; margin-bottom: 10px;">GOWRISHANKAR SABHA BHAVAN</h2>
-            <p class="top-mantra" style="color: #444; font-weight: bold; font-size: 0.7rem;">Mruthyunjayeshwara Temple Narimogaru, Puttur</p>
+            <p style="font-style: italic; color: #888; margin-bottom: 10px; font-weight: bold;">Wedding Venue</p>
+            <h2 class="venue-title-gold">GOWRISHANKAR SABHA BHAVAN</h2>
+            <p class="top-mantra" style="color: #444; font-weight: 700; font-size: 0.9rem;">Mruthyunjayeshwara Temple Narimogaru, Puttur</p>
         </div>
 
         <div class="reveal" style="margin-top: 50px;">
-            <p style="font-style: italic; color: #888; margin-bottom: 10px;">Reception</p>
-            <h3 style="font-family: 'Cinzel Decorative'; font-size: 1.5rem; color: var(--text-maroon);">02-05-2026 Saturday</h3>
-            <p class="top-mantra" style="color: #444; font-weight: bold; font-size: 0.7rem; margin-top: 10px;">M. Sundar Ram Shetty Memorial<br>"Bantara Bhavan" Kombettu, Puttur</p>
+            <p style="font-style: italic; color: #888; margin-bottom: 10px; font-weight: bold;">Reception</p>
+            <h3 class="venue-title-gold" style="font-size: 2rem;">02-05-2026 Saturday</h3>
+            <p class="top-mantra" style="color: #444; font-weight: 700; font-size: 0.9rem; margin-top: 10px;">M. Sundar Ram Shetty Memorial<br>"Bantara Bhavan" Kombettu, Puttur</p>
         </div>
 
         <div class="reveal map-frame-wrapper">
@@ -424,7 +455,7 @@
         canvas.height = window.innerHeight;
 
         const petals = [];
-        const petalColors = ["#FF9933", "#FFCC00", "#FF4D4D", "#FFFFFF"]; // Marigold Orange, Yellow, Red, White
+        const petalColors = ["#FF9933", "#FFCC00", "#FF4D4D", "#FFFFFF"]; 
 
         class Petal {
             constructor() {
@@ -440,7 +471,7 @@
 
             update() {
                 this.y += this.speedY;
-                this.x += this.speedX + Math.sin(this.y * 0.01) * 0.5; // Swaying motion
+                this.x += this.speedX + Math.sin(this.y * 0.01) * 0.5;
                 this.angle += this.spin;
 
                 if (this.y > canvas.height) {
@@ -456,7 +487,6 @@
                 ctx.fillStyle = this.color;
                 ctx.globalAlpha = 0.8;
                 ctx.beginPath();
-                // Draw a simple petal shape using bezier curves
                 ctx.moveTo(0, 0);
                 ctx.bezierCurveTo(this.size / 2, -this.size / 2, this.size, 0, 0, this.size);
                 ctx.bezierCurveTo(-this.size, 0, -this.size / 2, -this.size / 2, 0, 0);
@@ -465,7 +495,6 @@
             }
         }
 
-        // Initialize Petals
         for (let i = 0; i < 70; i++) {
             petals.push(new Petal());
         }
@@ -480,12 +509,10 @@
         }
         animateFlowers();
 
-        // Handle Resize
         window.addEventListener('resize', () => {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
         });
-
 
         // --- 2. Aesthetic Cursor Logic ---
         const cursorInner = document.querySelector('.cursor-inner');
@@ -494,23 +521,17 @@
         window.addEventListener('mousemove', (e) => {
             const x = e.clientX;
             const y = e.clientY;
-
             cursorInner.style.left = x + 'px';
             cursorInner.style.top = y + 'px';
-
-            cursorOuter.animate({
-                left: x + 'px',
-                top: y + 'px'
-            }, { duration: 500, fill: "forwards" });
+            cursorOuter.animate({ left: x + 'px', top: y + 'px' }, { duration: 500, fill: "forwards" });
         });
 
-        // Hover Effects
         document.querySelectorAll('a, button').forEach(el => {
             el.addEventListener('mouseenter', () => {
                 cursorOuter.style.width = '60px';
                 cursorOuter.style.height = '60px';
                 cursorOuter.style.borderColor = 'transparent';
-                cursorOuter.style.backgroundColor = 'rgba(212, 175, 55, 0.4)'; // Gold glow
+                cursorOuter.style.backgroundColor = 'rgba(212, 175, 55, 0.4)';
             });
             el.addEventListener('mouseleave', () => {
                 cursorOuter.style.width = '40px';
@@ -520,19 +541,87 @@
             });
         });
 
-
-        // --- 3. Scroll Animation (Intersection Observer) ---
+        // --- 3. Continuous Scroll Animation ---
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('active');
+                } else {
+                    entry.target.classList.remove('active'); 
                 }
             });
-        }, {
-            threshold: 0.15
-        });
+        }, { threshold: 0.15 });
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+
+        // --- 4. Dynamic Name Swap Logic ---
+        const nameTop = document.getElementById('nameTop');
+        const nameBottom = document.getElementById('nameBottom');
+        let isOrderStandard = true; 
+
+        // Helper: Wrap letters in spans for animation
+        function wrapLetters(element, text) {
+            element.innerHTML = '';
+            // Ensure element is visible
+            element.style.opacity = '1'; 
+            
+            text.split('').forEach((char, index) => {
+                const span = document.createElement('span');
+                span.textContent = char;
+                span.className = 'char';
+                span.style.transitionDelay = `${index * 50}ms`; // Stagger effect
+                element.appendChild(span);
+            });
+        }
+
+        // Initialize immediately
+        wrapLetters(nameTop, "CHAITHRA");
+        wrapLetters(nameBottom, "DEEKSHITH");
+
+        function swapNames() {
+            // Select all chars
+            const charsTop = nameTop.querySelectorAll('.char');
+            const charsBottom = nameBottom.querySelectorAll('.char');
+
+            // 1. Animate Out
+            charsTop.forEach(c => c.classList.add('out'));
+            charsBottom.forEach(c => c.classList.add('out'));
+
+            setTimeout(() => {
+                // 2. Swap Text Content 
+                if (isOrderStandard) {
+                    wrapLetters(nameTop, "DEEKSHITH");
+                    wrapLetters(nameBottom, "CHAITHRA");
+                } else {
+                    wrapLetters(nameTop, "CHAITHRA");
+                    wrapLetters(nameBottom, "DEEKSHITH");
+                }
+                isOrderStandard = !isOrderStandard;
+
+                // 3. Prepare for Animate In (start at rotated state)
+                const newCharsTop = nameTop.querySelectorAll('.char');
+                const newCharsBottom = nameBottom.querySelectorAll('.char');
+                
+                // Immediately add 'out' class to new elements so they start hidden
+                newCharsTop.forEach(c => c.classList.add('out'));
+                newCharsBottom.forEach(c => c.classList.add('out'));
+
+                // Force reflow
+                void nameTop.offsetWidth;
+
+                // 4. Animate In (remove 'out' class)
+                setTimeout(() => {
+                    newCharsTop.forEach(c => c.classList.remove('out'));
+                    newCharsBottom.forEach(c => c.classList.remove('out'));
+                }, 50);
+
+            }, 800); // Wait for out animation to finish
+        }
+
+        // Swap every 4 seconds
+        setInterval(swapNames, 4000);
+
     </script>
 </body>
 </html>
